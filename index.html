@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063b8c">
+  <title>RTV NGUNGA — La chaîne du réveil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#accueil">
+    <img src="assets/logo-rtv-ngunga.jpg" alt="Logo RTV NGUNGA">
+    <span><b>RTV NGUNGA</b><small>La chaîne du réveil</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+  <nav id="mainNav">
+    <a href="#accueil">Accueil</a><a href="#direct">Directs</a><a href="#actualites">Actualités</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="hero-copy">
+      <span class="eyebrow">LA CHAÎNE DU RÉVEIL</span>
+      <h1>Informer, rapprocher<br>et servir la communauté.</h1>
+      <p>Suivez RTV NGUNGA en direct et retrouvez les dernières informations, reportages et vidéos.</p>
+      <div class="hero-actions"><a class="button primary" href="#direct">▶ Regarder / écouter</a><a class="button secondary" href="#actualites">Voir les actualités</a></div>
+    </div>
+    <div class="hero-mark"><img src="assets/logo-rtv-ngunga.jpg" alt="RTV NGUNGA"></div>
+  </section>
+
+  <section class="section" id="direct">
+    <div class="section-heading"><div><span class="eyebrow">RESTEZ CONNECTÉS</span><h2>Nos directs</h2></div><span class="live-label"><i></i> EN DIRECT</span></div>
+    <div class="live-grid">
+      <article class="live-card">
+        <div class="player tv-player"><div class="player-symbol">▶</div><span>RTV NGUNGA · TÉLÉVISION</span></div>
+        <div class="card-body"><h3>TV en direct</h3><p>Regardez nos émissions et journaux télévisés.</p><video id="tvPlayer" controls playsinline></video><p class="hint" id="tvStatus">Le flux TV sera activé après la configuration de l'adresse HLS.</p></div>
+      </article>
+      <article class="live-card">
+        <div class="player radio-player"><div class="radio-symbol">♫</div><span>RTV NGUNGA · RADIO</span></div>
+        <div class="card-body"><h3>Radio en direct</h3><p>Écoutez la radio où que vous soyez.</p><audio id="radioPlayer" controls></audio><p class="hint" id="radioStatus">Le flux radio sera activé après la configuration de son adresse.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ad-section" id="publicite">
+    <span class="ad-tag">ESPACE PUBLICITAIRE</span>
+    <h2>Votre marque ici</h2>
+    <p>Partenairez avec RTV NGUNGA et faites connaître vos produits et services.</p>
+    <a class="button secondary" href="mailto:contact@rtvngunga.com?subject=Publicit%C3%A9%20RTV%20NGUNGA">Nous contacter pour la publicité</a>
+  </section>
+
+  <section class="section" id="actualites">
+    <div class="section-heading"><div><span class="eyebrow">INFORMER EN TEMPS RÉEL</span><h2>Actualités</h2></div></div>
+    <div class="news-grid" id="newsGrid">
+      <article class="news-empty"><h3>Bienvenue sur RTV NGUNGA</h3><p>Les actualités, photos et vidéos publiées apparaîtront ici.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer><img src="assets/logo-rtv-ngunga.jpg" alt=""><p>© <span id="year"></span> RTV NGUNGA — La chaîne du réveil</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
