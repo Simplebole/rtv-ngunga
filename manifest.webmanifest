@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "RTV NGUNGA — La chaîne du réveil",
+  "short_name": "RTV NGUNGA",
+  "description": "La chaîne du réveil",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#082b59",
+  "theme_color": "#082b59",
+  "icons": [
+    {
+      "src": "assets/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

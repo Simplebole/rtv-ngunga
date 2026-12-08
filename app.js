@@ -1,28 +1,49 @@
-// RTV NGUNGA — Configuration des flux
-// Remplacez les deux valeurs ci-dessous par les adresses réelles des flux.
-const TV_HLS_URL = "http://127.0.0.1:8888/live/ngunga/index.m3u8";
-const RADIO_STREAM_URL = ""; // Exemple : https://serveur.example/radio/stream
+// RTV NGUNGA — configuration du lecteur et installation PWA
+// Remplacer cette valeur par l'URL HLS publique fournie par le serveur MediaMTX.
+const HLS_STREAM_URL = "https://VOTRE-SERVEUR/live/index.m3u8";
 
-const tv = document.getElementById("tvPlayer");
-const radio = document.getElementById("radioPlayer");
-const tvStatus = document.getElementById("tvStatus");
-const radioStatus = document.getElementById("radioStatus");
+const video = document.getElementById("livePlayer");
+const overlay = document.getElementById("playerOverlay");
+const statusText = document.getElementById("playerStatus");
 
-if (TV_HLS_URL) {
-  tv.src = TV_HLS_URL;
-  tvStatus.textContent = "Flux TV configuré. Appuyez sur lecture pour regarder le direct.";
+if (HLS_STREAM_URL.startsWith("https://") && !HLS_STREAM_URL.includes("VOTRE-SERVEUR")) {
+  // Les navigateurs Chromium lisent généralement HLS via Media Source Extensions.
+  // Pour une compatibilité HLS multi-navigateurs, ajouter hls.js et l'initialiser ici.
+  video.src = HLS_STREAM_URL;
+  video.addEventListener("playing", () => { overlay.hidden = true; statusText.textContent = "Vous regardez RTV NGUNGA en direct."; });
+  video.addEventListener("error", () => { statusText.textContent = "Le direct est momentanément indisponible. Vérifiez le flux HLS."; });
 } else {
-  tvStatus.textContent = "Adresse du flux TV à configurer.";
-}
-if (RADIO_STREAM_URL) {
-  radio.src = RADIO_STREAM_URL;
-  radioStatus.textContent = "Flux radio configuré. Appuyez sur lecture pour écouter.";
-} else {
-  radioStatus.textContent = "Adresse du flux radio à configurer.";
+  statusText.textContent = "Lecteur prêt — ajoutez l'adresse HLS de votre serveur pour activer le direct.";
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("mainNav");
-menuToggle.addEventListener("click", () => nav.classList.toggle("open"));
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
+menuToggle.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let installPrompt;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+window.addEventListener("appinstalled", () => {
+  installBtn.hidden = true;
+  installBtn.textContent = "Application installée";
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+}
